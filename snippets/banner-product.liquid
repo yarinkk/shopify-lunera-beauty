@@ -1,0 +1,390 @@
+{%- liquid
+  assign text_unavailable = 'product.banner.not_available' | t
+  assign text_available = 'product.banner.available' | t
+  assign text_select_color = 'product.banner.select_color' | t
+  assign text_stock = 'product.banner.available_with_count' | t: count: 'QTY'
+
+  if text_unavailable contains 'translation missing'
+    assign text_unavailable = 'Не доступно'
+  endif
+
+  if text_available contains 'translation missing'
+    assign text_available = 'В наявності'
+  endif
+
+  if text_select_color contains 'translation missing'
+    assign text_select_color = 'Виберіть відтінок'
+  endif
+
+  if text_stock contains 'translation missing'
+    assign text_stock = 'В наявності: QTY шт.'
+  endif
+
+  assign banner_product = product
+
+  if banner_product == blank and handle != blank
+    assign banner_product = all_products[handle]
+  endif
+
+  assign color_option = blank
+
+  for option in banner_product.options_with_values
+    assign option_name = option.name | downcase
+
+    case option_name
+      when 'color', 'colour', 'колір', 'цвет', 'відтінок'
+        assign color_option = option
+        break
+    endcase
+  endfor
+
+  assign current_variant = banner_product.selected_or_first_available_variant
+-%}
+
+{%- if banner_product != blank -%}
+  <div class="lunera-product-banner"
+    data-unavailable="{{ text_unavailable | escape }}"
+    data-available="{{ text_available | escape }}"
+    data-stock="{{ text_stock | escape }}"
+    data-select-color="{{ text_select_color | escape }}">
+
+    <div class="lunera-product-image">
+      {%- if banner_product.featured_image != blank -%}
+        {%- assign image_alt = banner_product.featured_image.alt | default: banner_product.title -%}
+
+        {{ banner_product.featured_image
+          | image_url: width: 1200
+          | image_tag: alt: image_alt, loading: 'lazy', class: 'lunera-main-image'
+        }}
+
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+
+    <div class="lunera-product-info">
+      <span class="lunera-brand">LUNERA BEAUTY</span>
+
+      <h2>{{ banner_product.title | escape }}</h2>
+
+      {%- capture price_block -%}
+        {%- if current_variant.price != blank -%}
+          <div class="lunera-price">
+            <span>{{ current_variant.price | money }}</span>
+
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <s>{{ current_variant.compare_at_price | money }}</s>
+              <span class="lunera-sale">Знижка</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endcapture -%}
+
+      {{ price_block }}
+
+      <div class="lunera-description">
+        {{ banner_product.description }}
+      </div>
+
+      {%- if color_option != blank -%}
+        <p class="lunera-color-title">
+          {{ text_select_color | escape }}:
+        </p>
+
+        {%- assign option_key = 'option' | append: color_option.position -%}
+        {%- assign colors = banner_product.variants | map: option_key | uniq -%}
+
+        <div class="lunera-colors">
+          {%- for color in colors limit: 4 -%}
+
+            {%- assign color_variant = banner_product.variants | where: option_key, color | first -%}
+
+            {%- if color_variant == blank -%}
+              {%- continue -%}
+            {%- endif -%}
+
+            {%- assign variant_image = color_variant.featured_image | default: banner_product.featured_image -%}
+            {%- assign variant_alt = variant_image.alt | default: color -%}
+
+            <button
+              type="button"
+              class="lunera-color-button"
+              aria-pressed="false"
+              data-variant-id="{{ color_variant.id }}"
+              data-qty="{{ color_variant.inventory_quantity }}"
+              data-available="{{ color_variant.available }}"
+              data-tracked="{% if color_variant.inventory_management != blank %}true{% else %}false{% endif %}"
+              data-image="{% if variant_image != blank %}{{ variant_image | image_url: width: 1200 | escape }}{% endif %}"
+              data-image-alt="{{ variant_alt | escape }}"
+            >
+              {{ color | escape }}
+            </button>
+
+          {%- endfor -%}
+        </div>
+
+        <p class="lunera-stock" aria-live="polite">
+          {{ text_select_color | escape }}
+        </p>
+
+      {%- else -%}
+        <p>Відтінки відсутні</p>
+      {%- endif -%}
+
+    </div>
+  </div>
+
+{%- else -%}
+  <p>Товар не знайдено</p>
+{%- endif -%}
+
+<style>
+  .lunera-product-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 40px;
+    background: #f8f1ec;
+    border-radius: 20px;
+    color: #49352f;
+  }
+
+  .lunera-product-image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f8f1ec;
+  }
+
+  .lunera-product-image img,
+  .lunera-product-image svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  .lunera-main-image {
+    transition: opacity 0.25s ease;
+  }
+
+  .lunera-brand {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #98766a;
+  }
+
+  .lunera-product-info h2 {
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 16px 0;
+    color: #49352f;
+  }
+
+  .lunera-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 24px;
+  }
+
+  .lunera-price s {
+    color: #998b85;
+    font-size: 18px;
+  }
+
+  .lunera-sale {
+    background: #e8c6c9;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  .lunera-description {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 20px 0;
+  }
+
+  .lunera-color-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .lunera-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .lunera-color-button {
+    padding: 12px 18px;
+    border: 1px solid #cbb5ab;
+    background: #fffaf7;
+    color: #49352f;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s ease;
+  }
+
+  .lunera-color-button:hover {
+    background: #ead8d0;
+  }
+
+  .lunera-color-button.active {
+    background: #79564e;
+    color: #ffffff;
+    border-color: #79564e;
+  }
+
+  .lunera-stock {
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .lunera-stock.in-stock {
+    color: #58745b;
+  }
+
+  .lunera-stock.out-of-stock {
+    color: #a52d46;
+  }
+
+  @media screen and (max-width: 749px) {
+    .lunera-product-banner {
+      grid-template-columns: 1fr;
+      gap: 25px;
+      padding: 20px;
+      margin: 20px 10px;
+    }
+
+    .lunera-product-info h2 {
+      font-size: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lunera-main-image {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    function initLuneraBanners() {
+      document.querySelectorAll('.lunera-product-banner').forEach(banner => {
+        if (banner.dataset.initialized === 'true') return;
+
+        const buttons = banner.querySelectorAll('.lunera-color-button');
+        const stock = banner.querySelector('.lunera-stock');
+        const imageContainer = banner.querySelector('.lunera-product-image');
+
+        if (!stock) return;
+
+        banner.dataset.initialized = 'true';
+
+        let imageRequest = 0;
+
+        buttons.forEach(button => {
+          button.addEventListener('click', () => {
+
+            buttons.forEach(btn => {
+              btn.classList.remove('active');
+              btn.setAttribute('aria-pressed', 'false');
+            });
+
+            button.classList.add('active');
+            button.setAttribute('aria-pressed', 'true');
+
+            const qty = Number(button.dataset.qty);
+            const available = button.dataset.available === 'true';
+            const tracked = button.dataset.tracked === 'true';
+
+            stock.classList.remove('in-stock', 'out-of-stock');
+
+            if (!available || (tracked && qty <= 0)) {
+              stock.textContent = banner.dataset.unavailable;
+              stock.classList.add('out-of-stock');
+            } else if (tracked) {
+              stock.textContent = banner.dataset.stock.replace('QTY', String(qty));
+              stock.classList.add('in-stock');
+            } else {
+              stock.textContent = banner.dataset.available;
+              stock.classList.add('in-stock');
+            }
+
+            const newImage = button.dataset.image;
+            const newAlt = button.dataset.imageAlt;
+            const requestId = ++imageRequest;
+
+            if (newImage && imageContainer) {
+              const preloadedImage = new Image();
+
+              preloadedImage.onload = () => {
+                if (requestId !== imageRequest) return;
+
+                let mainImage = imageContainer.querySelector('img');
+
+                if (!mainImage) {
+                  mainImage = document.createElement('img');
+                  mainImage.className = 'lunera-main-image';
+                  imageContainer.replaceChildren(mainImage);
+                }
+
+                mainImage.style.opacity = '0';
+
+                setTimeout(() => {
+                  if (requestId !== imageRequest) return;
+
+                  mainImage.removeAttribute('srcset');
+                  mainImage.removeAttribute('sizes');
+                  mainImage.src = newImage;
+                  mainImage.alt = newAlt;
+                  mainImage.style.opacity = '1';
+
+                }, 150);
+              };
+
+              preloadedImage.onerror = () => {
+                if (requestId !== imageRequest) return;
+
+                const mainImage = imageContainer.querySelector('img');
+
+                if (mainImage) {
+                  mainImage.style.opacity = '1';
+                }
+              };
+
+              preloadedImage.src = newImage;
+            } else if (imageContainer) {
+              const mainImage = imageContainer.querySelector('img');
+
+              if (mainImage) {
+                mainImage.style.opacity = '1';
+              }
+            }
+
+          });
+        });
+      });
+    }
+
+    initLuneraBanners();
+
+    if (!window.luneraBannerListenerAdded) {
+      document.addEventListener('shopify:section:load', initLuneraBanners);
+      window.luneraBannerListenerAdded = true;
+    }
+  })();
+</script>
