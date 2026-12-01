@@ -1,0 +1,17 @@
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+{%- capture price_block -%}
+  {%- if current_variant.price != blank -%}
+    <div class="lunera-price">
+      <span>{{ current_variant.price | money }}</span>
+
+      {%- if current_variant.compare_at_price > current_variant.price -%}
+        <s>{{ current_variant.compare_at_price | money_without_trailing_zeros }}</s>
+        <span class="lunera-sale">Знижка</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{{ price_block }}
