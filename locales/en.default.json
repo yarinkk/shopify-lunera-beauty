@@ -1,4 +1,12 @@
 {
+  "product": {
+    "banner": {
+      "not_available": "Не доступно",
+      "available_with_count": "В наявності: {{ count }} шт.",
+      "available": "В наявності",
+      "select_color": "Виберіть відтінок"
+    }
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Enter store using password:",
@@ -123,7 +131,7 @@
         "gallery_viewer": "Gallery Viewer",
         "load_image": "Load image {{ index }} in gallery view",
         "load_model": "Load 3D Model {{ index }} in gallery view",
-        "load_video": "Play video {{ index }} in gallery view",
+        "load_video": "Load video {{ index }} in gallery view",
         "image_available": "Image {{ index }} is now available in gallery view",
         "open_media": "Open media {{ index }} in modal",
         "play_model": "Play 3D Viewer",
@@ -278,7 +286,6 @@
       "announcement": "Announcement",
       "announcement_bar": "Announcement bar"
     },
-
     "header": {
       "announcement": "Announcement",
       "menu": "Menu",
