@@ -1,0 +1,45 @@
+{%- assign featured_collection = collections['lunera-skincare'] -%}
+{%- assign collection_button = 'teaser.button' | t -%}
+
+<section class="collection-teaser"
+         aria-labelledby="collection-title">
+
+  <div class="container">
+
+    <h2 id="collection-title" class="section-title">
+      {{ 'teaser.title' | t }}
+    </h2>
+
+    <p class="section-description">
+      {{ 'teaser.description' | t }}
+    </p>
+
+    <div class="product-grid">
+
+      {%- for product in featured_collection.products limit: 4 -%}
+
+        {%- render 'card-product', product: product -%}
+
+      {%- else -%}
+
+        <p class="collection-empty">
+          {{ 'teaser.empty' | t }}
+        </p>
+
+      {%- endfor -%}
+
+    </div>
+
+    <div class="collection-footer">
+
+      {%- render 'button-link',
+        url: routes.all_products_collection_url,
+        label: collection_button,
+        button_class: 'button--primary'
+      -%}
+
+    </div>
+
+  </div>
+
+</section>

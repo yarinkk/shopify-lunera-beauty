@@ -1,0 +1,178 @@
+<section class="lunera-cart">
+  <div class="container">
+    <h1>{{ 'cart.title' | t }}</h1>
+
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post">
+
+        {% for item in cart.items %}
+          <div class="lunera-cart-item">
+
+            {% if item.image %}
+              <a href="{{ item.url }}">
+                {{ item.image | image_url: width: 240 | image_tag: alt: item.product.title }}
+              </a>
+            {% endif %}
+
+            <div class="lunera-cart-info">
+              <h2>
+                <a href="{{ item.url }}">
+                  {{ item.product.title | escape }}
+                </a>
+              </h2>
+
+              {% unless item.product.has_only_default_variant %}
+                <p>{{ item.variant.title | escape }}</p>
+              {% endunless %}
+
+              <p>{{ item.final_price | money }}</p>
+
+              <label for="quantity-{{ forloop.index }}">
+                {{ 'cart.quantity' | t }}
+              </label>
+
+              <input
+                id="quantity-{{ forloop.index }}"
+                type="number"
+                name="updates[]"
+                value="{{ item.quantity }}"
+                min="0"
+              >
+
+              <a href="{{ item.url_to_remove }}">
+                {{ 'cart.remove' | t }}
+              </a>
+            </div>
+
+            <div class="lunera-cart-price">
+              {{ item.final_line_price | money }}
+            </div>
+
+          </div>
+        {% endfor %}
+
+        <div class="lunera-cart-summary">
+          <h2>{{ 'cart.subtotal' | t }}: {{ cart.total_price | money }}</h2>
+
+          <button type="submit" name="update">
+            {{ 'cart.update' | t }}
+          </button>
+
+          <button type="submit" name="checkout">
+            {{ 'cart.checkout' | t }}
+          </button>
+
+          <a href="{{ routes.all_products_collection_url }}">
+            {{ 'cart.continue_shopping' | t }}
+          </a>
+        </div>
+
+      </form>
+    {% else %}
+      <div class="lunera-cart-empty">
+        <p>{{ 'cart.empty' | t }}</p>
+
+        <a href="{{ routes.all_products_collection_url }}">
+          {{ 'hero.button' | t }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .lunera-cart {
+    padding: 70px 20px;
+    background: #f8f3ef;
+    min-height: 60vh;
+    color: #211b19;
+  }
+
+  .lunera-cart h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 45px;
+  }
+
+  .lunera-cart-item {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: 30px;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid #e8dfda;
+  }
+
+  .lunera-cart-item img {
+    width: 140px;
+    border-radius: 12px;
+  }
+
+  .lunera-cart-info h2 {
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .lunera-cart-info input {
+    width: 65px;
+    padding: 10px;
+    border: 1px solid #d6c7bf;
+    background: white;
+    margin: 10px;
+  }
+
+  .lunera-cart-info a {
+    color: #81736d;
+  }
+
+  .lunera-cart-summary {
+    text-align: right;
+    margin-top: 40px;
+  }
+
+  .lunera-cart-summary button,
+  .lunera-cart-empty a {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 0;
+    background: #211b19;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
+  }
+
+  .lunera-cart-summary > a {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .lunera-cart-empty {
+    text-align: center;
+    padding: 40px 0;
+  }
+
+  @media (max-width: 600px) {
+    .lunera-cart h1 {
+      font-size: 34px;
+    }
+
+    .lunera-cart-item {
+      grid-template-columns: 90px 1fr;
+      gap: 15px;
+    }
+
+    .lunera-cart-item img {
+      width: 90px;
+    }
+
+    .lunera-cart-price {
+      grid-column: 2;
+    }
+
+    .lunera-cart-summary {
+      text-align: center;
+    }
+  }
+</style>

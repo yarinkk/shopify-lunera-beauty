@@ -1,0 +1,12 @@
+<div class="header-actions">
+  <a href="{{ routes.search_url }}"
+     aria-label="{{ 'a11y.open_search' | t | escape }}">
+    {{ 'header.search' | t }}
+  </a>
+
+  <a href="{{ routes.cart_url }}"
+     aria-label="{{ 'a11y.open_cart' | t | escape }}">
+    {{ 'header.cart' | t }}
+    <span class="cart-count">({{ cart.item_count }})</span>
+  </a>
+</div>

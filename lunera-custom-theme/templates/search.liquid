@@ -1,0 +1,113 @@
+<section class="lunera-search">
+  <div class="container">
+
+    <h1 class="section-title">
+      {{ 'search.title' | t }}
+    </h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="lunera-search-form">
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.placeholder' | t | escape }}"
+        aria-label="{{ 'search.title' | t | escape }}"
+      >
+
+      <input type="hidden" name="type" value="product">
+
+      <button type="submit">
+        {{ 'search.button' | t }}
+      </button>
+    </form>
+
+    {% if search.performed %}
+
+      {% paginate search.results by 12 %}
+
+        {% if search.results_count > 0 %}
+
+          <p class="search-results-count">
+            {{ 'search.results' | t: count: search.results_count }}
+          </p>
+
+          <div class="product-grid">
+            {% for item in search.results %}
+              {% if item.object_type == 'product' %}
+                {% render 'card-product', product: item %}
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          {% if paginate.pages > 1 %}
+            <div class="collection-pagination">
+              {{ paginate | default_pagination: previous: 'Назад', next: 'Далі' }}
+            </div>
+          {% endif %}
+
+        {% else %}
+          <p class="search-results-count">
+            {{ 'search.empty' | t }}
+          </p>
+        {% endif %}
+
+      {% endpaginate %}
+
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .lunera-search {
+    padding: 70px 20px;
+    min-height: 60vh;
+    background: #ffffff;
+  }
+
+  .lunera-search h1 {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 400;
+  }
+
+  .lunera-search-form {
+    display: flex;
+    max-width: 650px;
+    margin: 35px auto;
+  }
+
+  .lunera-search-form input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #d6c7bf;
+    background: #f8f3ef;
+    font-size: 15px;
+  }
+
+  .lunera-search-form button {
+    padding: 16px 30px;
+    border: 0;
+    background: #211b19;
+    color: white;
+    cursor: pointer;
+  }
+
+  .search-results-count {
+    text-align: center;
+    margin: 30px 0;
+    color: #81736d;
+  }
+
+  @media (max-width: 600px) {
+    .lunera-search h1 {
+      font-size: 34px;
+    }
+
+    .lunera-search-form button {
+      padding: 12px 20px;
+    }
+  }
+</style>
