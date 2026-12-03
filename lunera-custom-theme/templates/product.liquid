@@ -1,0 +1,21 @@
+<section class="lunera-product">
+  <div class="container">
+
+    {% render 'banner-product', product: product %}
+
+  </div>
+</section>
+
+<style>
+  .lunera-product {
+    padding: 60px 20px;
+    min-height: 60vh;
+    background: #f8f3ef;
+  }
+
+  @media (max-width: 600px) {
+    .lunera-product {
+      padding: 25px 10px;
+    }
+  }
+</style>
