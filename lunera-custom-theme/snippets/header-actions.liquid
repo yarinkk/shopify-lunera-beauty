@@ -1,3 +1,4 @@
+
 <div class="header-actions">
   <a href="{{ routes.search_url }}"
      aria-label="{{ 'a11y.open_search' | t | escape }}">
@@ -5,8 +6,38 @@
   </a>
 
   <a href="{{ routes.cart_url }}"
-     aria-label="{{ 'a11y.open_cart' | t | escape }}">
+     aria-label="{{ 'a11y.open_cart' | t | escape }}"
+     id="cart-link">
     {{ 'header.cart' | t }}
-    <span class="cart-count">({{ cart.item_count }})</span>
+    <span class="cart-count" aria-live="polite">
+      ({{ cart.item_count }})
+    </span>
   </a>
+
+  <div id="mini-cart" class="mini-cart" hidden>
+    <div class="mini-cart__header">
+      <h3>Ваш кошик</h3>
+      <button type="button"
+              id="mini-cart-close"
+              aria-label="Закрити кошик">
+        &times;
+      </button>
+    </div>
+
+    <div id="mini-cart-items"></div>
+
+    <div class="mini-cart__footer">
+      <p>
+        Разом:
+        <strong id="mini-cart-total">
+          {{ cart.total_price | money }}
+        </strong>
+      </p>
+
+      <a href="{{ routes.cart_url }}"
+         class="button button--primary">
+        Переглянути кошик
+      </a>
+    </div>
+  </div>
 </div>
