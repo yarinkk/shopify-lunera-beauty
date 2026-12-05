@@ -1,0 +1,91 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "promo_banners": {
+      "type": "promo-banners",
+      "blocks": {
+        "banner_1": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Rozkishna_palitra_oliy_dlya_gub_Lunera_Beauty.png",
+            "heading": "Чотири відтінки. Чотири настрої.",
+            "button_label": "Відкрити колекцію",
+            "link": "shopify://collections/lunera-lip-duo-набори-для-губ",
+            "aspect_ratio": "landscape"
+          }
+        },
+        "banner_2": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/IMG_8040.jpg",
+            "heading": "Ідеальний дует — олія та олівець",
+            "button_label": "Переглянути набори",
+            "link": "shopify://collections/lunera-lip-duo-набори-для-губ",
+            "aspect_ratio": "square"
+          }
+        },
+        "banner_3": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Glyantsevi_ombre-gubi_krupnim_planom.png",
+            "heading": "Виразний контур. Дзеркальне сяйво.",
+            "button_label": "Обрати свій відтінок",
+            "link": "shopify://collections/lunera-lip-duo-набори-для-губ",
+            "aspect_ratio": "classic"
+          }
+        }
+      },
+      "block_order": [
+        "banner_1",
+        "banner_2",
+        "banner_3"
+      ],
+      "settings": {
+        "heading": "Відкрийте світ Lunera Lip Duo",
+        "subheading": "<p>Чотири досконалі відтінки для бездоганного макіяжу губ.</p>",
+        "text_alignment": "center",
+        "padding": 50,
+        "color_scheme": "accent"
+      }
+    },
+    "collection_teaser": {
+      "type": "collection-teaser",
+      "settings": {}
+    },
+    "product_banner": {
+      "type": "product-banner",
+      "settings": {}
+    },
+    "featured_products_ELattw": {
+      "type": "featured-products",
+      "name": "Обрані товари",
+      "settings": {
+        "heading": "Знайомтеся — Lunera Lip Duo",
+        "collection": "lunera-lip-duo-набори-для-губ",
+        "products_limit": 4,
+        "show_price": true,
+        "show_rating": true,
+        "show_add_to_cart": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "promo_banners",
+    "featured_products_ELattw",
+    "product_banner",
+    "collection_teaser"
+  ]
+}
