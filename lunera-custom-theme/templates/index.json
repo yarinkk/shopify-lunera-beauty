@@ -60,14 +60,6 @@
         "color_scheme": "accent"
       }
     },
-    "collection_teaser": {
-      "type": "collection-teaser",
-      "settings": {}
-    },
-    "product_banner": {
-      "type": "product-banner",
-      "settings": {}
-    },
     "featured_products_ELattw": {
       "type": "featured-products",
       "name": "Обрані товари",
@@ -79,6 +71,24 @@
         "show_rating": true,
         "show_add_to_cart": true
       }
+    },
+    "product_banner": {
+      "type": "product-banner",
+      "settings": {}
+    },
+    "collection_teaser": {
+      "type": "collection-teaser",
+      "settings": {}
+    },
+    "collection_designers_LDezrY": {
+      "type": "collection-designers",
+      "name": "Команда Lunera Beauty",
+      "settings": {
+        "heading": "Обличчя Lunera Beauty",
+        "subtitle": "Знайомтеся з командою, яка створює красу, надихає та втілює унікальні ідеї в кожній нашій колекції.",
+        "collection": "lunera-lip-duo-набори-для-губ",
+        "show_birth_date": false
+      }
     }
   },
   "order": [
@@ -86,6 +96,7 @@
     "promo_banners",
     "featured_products_ELattw",
     "product_banner",
-    "collection_teaser"
+    "collection_teaser",
+    "collection_designers_LDezrY"
   ]
 }
