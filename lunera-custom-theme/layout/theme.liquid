@@ -10,6 +10,7 @@
     </title>
 
     {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ 'forms.css' | asset_url | stylesheet_tag }}
 
     {{ content_for_header }}
   </head>
@@ -27,7 +28,26 @@
 
     {%- section 'footer' -%}
 
+    <script>
+      window.LuneraForms = {
+        locale: {{ request.locale.iso_code | json }},
+        messages: {
+          required: {{ 'forms.errors.required' | t | json }},
+          invalidEmail: {{ 'forms.errors.invalid_email' | t | json }},
+          invalidQuantity: {{ 'forms.errors.invalid_quantity' | t | json }},
+          invalidField: {{ 'forms.errors.invalid_field' | t | json }},
+          validationError: {{ 'forms.errors.validation' | t | json }},
+          submitError: {{ 'forms.errors.submit' | t | json }},
+          spamError: {{ 'forms.errors.spam' | t | json }},
+          sending: {{ 'forms.sending' | t | json }},
+          productSuccess: {{ 'forms.product.success' | t | json }},
+          unavailable: {{ 'forms.product.unavailable' | t | json }}
+        }
+      };
+    </script>
+
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
     <script src="{{ 'featured-products.js' | asset_url }}" defer></script>
+    <script src="{{ 'forms.js' | asset_url }}" defer></script>
   </body>
 </html>

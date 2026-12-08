@@ -79,20 +79,10 @@
     }).format(amount / 100);
   }
 
-  // Оновлення міні-кошика
-  async function updateMiniCart(open = false) {
-    const response = await fetch(`${root}cart.js`, {
-      cache: 'no-store'
-    });
-
-    if (!response.ok) {
-      throw new Error('Не вдалося оновити кошик');
-    }
-
-    const cart = await response.json();
-
+  // Відображення актуальних даних кошика
+  function renderMiniCart(cart, open = false) {
     document.querySelectorAll('.cart-count')
-      .forEach((counter) => {
+      .forEach(counter => {
         counter.textContent = `(${cart.item_count})`;
       });
 
@@ -110,7 +100,7 @@
       items.appendChild(empty);
     }
 
-    cart.items.forEach((item) => {
+    cart.items.forEach(item => {
       const row = document.createElement('div');
       row.className = 'mini-cart__item';
 
@@ -128,16 +118,57 @@
       title.href = item.url;
       title.textContent = item.product_title;
 
+      info.appendChild(title);
+
+      if (
+        item.variant_title &&
+        item.variant_title !== 'Default Title'
+      ) {
+        const variant = document.createElement('p');
+        variant.textContent = item.variant_title;
+        info.appendChild(variant);
+      }
+
+      // Додаткові властивості товару з уроку 8
+      const properties = item.properties || {};
+
+      Object.entries(properties).forEach(([key, value]) => {
+        if (
+          value === null ||
+          value === undefined ||
+          String(value).trim() === '' ||
+          key.startsWith('_')
+        ) return;
+
+        const property = document.createElement('p');
+
+        let label = key;
+
+        if (key === 'Reason') {
+          label = 'Причина покупки';
+        }
+
+        if (key === 'Preferred contact') {
+          label = "Бажаний спосіб зв'язку";
+        }
+
+        property.textContent = `${label}: ${value}`;
+        property.className = 'mini-cart__property';
+
+        info.appendChild(property);
+      });
+
       const quantity = document.createElement('p');
       quantity.textContent = `Кількість: ${item.quantity}`;
 
       const price = document.createElement('strong');
+
       price.textContent = formatMoney(
         item.final_line_price,
         cart.currency
       );
 
-      info.append(title, quantity, price);
+      info.append(quantity, price);
       row.appendChild(info);
       items.appendChild(row);
     });
@@ -149,22 +180,57 @@
 
     if (open) {
       miniCart.hidden = false;
+
       document.getElementById('cart-link')
         ?.setAttribute('aria-expanded', 'true');
     }
   }
 
+  // Завантаження актуального кошика
+  async function updateMiniCart(open = false) {
+    const response = await fetch(`${root}cart.js`, {
+      headers: {
+        Accept: 'application/json'
+      },
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('Не вдалося оновити кошик');
+    }
+
+    const cart = await response.json();
+
+    renderMiniCart(cart, open);
+  }
+
+  // Синхронізація з формою товару з уроку 8
+  document.addEventListener('cart:updated', event => {
+    const cart = event.detail?.cart;
+    const open = event.detail?.open === true;
+
+    if (cart) {
+      renderMiniCart(cart, open);
+    } else {
+      updateMiniCart(open).catch(error => {
+        console.error(error);
+      });
+    }
+  });
+
   function closeMiniCart() {
     const miniCart = document.getElementById('mini-cart');
 
-    if (miniCart) miniCart.hidden = true;
+    if (miniCart) {
+      miniCart.hidden = true;
+    }
 
     document.getElementById('cart-link')
       ?.setAttribute('aria-expanded', 'false');
   }
 
-  // Додавання товару через Fetch API
-  document.addEventListener('click', async (event) => {
+  // Швидке додавання товару через Fetch API
+  document.addEventListener('click', async event => {
     const button = event.target.closest('[data-featured-add]');
 
     if (button) {
@@ -201,6 +267,7 @@
         }
 
         added = true;
+
         button.textContent = 'Додано ✓';
         status.textContent = 'Товар додано до кошика.';
 
@@ -212,6 +279,7 @@
           : 'Не вдалося додати товар. Спробуйте ще раз.';
 
         console.error(error);
+
       } finally {
         setTimeout(() => {
           button.textContent = originalText;
@@ -224,8 +292,12 @@
 
     // Відкриття кошика через шапку
     if (event.target.closest('#cart-link')) {
-      if (event.ctrlKey || event.metaKey ||
-          event.shiftKey || event.altKey) return;
+      if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      ) return;
 
       event.preventDefault();
 
@@ -244,6 +316,7 @@
       return;
     }
 
+    // Закриття міні-кошика
     if (event.target.closest('#mini-cart-close')) {
       closeMiniCart();
       return;
@@ -254,7 +327,7 @@
     }
   });
 
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       closeMiniCart();
     }

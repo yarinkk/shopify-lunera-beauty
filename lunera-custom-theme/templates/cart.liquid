@@ -1,3 +1,4 @@
+
 <section class="lunera-cart">
   <div class="container">
     <h1>{{ 'cart.title' | t }}</h1>
@@ -27,6 +28,42 @@
 
               <p>{{ item.final_price | money }}</p>
 
+              {% capture visible_properties %}
+                {% for property in item.properties %}
+
+                  {% assign first_character = property.first | slice: 0 %}
+
+                  {% if property.last != blank and first_character != '_' %}
+
+                    <p>
+                      <strong>
+                        {% case property.first %}
+                          {% when 'Reason' %}
+                            {{ 'cart.reason' | t }}
+                          {% when 'Preferred contact' %}
+                            {{ 'cart.preferred_contact' | t }}
+                          {% else %}
+                            {{ property.first | escape }}
+                        {% endcase %}:
+                      </strong>
+
+                      {{ property.last | escape }}
+                    </p>
+
+                  {% endif %}
+
+                {% endfor %}
+              {% endcapture %}
+
+              {% assign visible_properties = visible_properties | strip %}
+
+              {% if visible_properties != blank %}
+                <div class="lunera-cart-properties">
+                  <strong>{{ 'cart.properties' | t }}</strong>
+                  {{ visible_properties }}
+                </div>
+              {% endif %}
+
               <label for="quantity-{{ forloop.index }}">
                 {{ 'cart.quantity' | t }}
               </label>
@@ -37,6 +74,8 @@
                 name="updates[]"
                 value="{{ item.quantity }}"
                 min="0"
+                step="1"
+                required
               >
 
               <a href="{{ item.url_to_remove }}">
@@ -52,7 +91,9 @@
         {% endfor %}
 
         <div class="lunera-cart-summary">
-          <h2>{{ 'cart.subtotal' | t }}: {{ cart.total_price | money }}</h2>
+          <h2>
+            {{ 'cart.subtotal' | t }}: {{ cart.total_price | money }}
+          </h2>
 
           <button type="submit" name="update">
             {{ 'cart.update' | t }}
@@ -108,6 +149,10 @@
   .lunera-cart-item img {
     width: 140px;
     border-radius: 12px;
+  }
+
+  .lunera-cart-info {
+    min-width: 0;
   }
 
   .lunera-cart-info h2 {
