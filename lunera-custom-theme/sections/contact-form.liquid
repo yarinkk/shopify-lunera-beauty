@@ -1,0 +1,256 @@
+
+<section class="lunera-contact">
+  <div class="lunera-contact-container">
+
+    <div class="lunera-contact-heading">
+      <span class="lunera-form-eyebrow">LUNERA BEAUTY</span>
+      <h1>{{ 'forms.contact.title' | t }}</h1>
+      <p>{{ 'forms.contact.description' | t }}</p>
+    </div>
+
+    {% assign contact_id = 'LuneraContact-' | append: section.id %}
+
+    {% form 'contact', id: contact_id, class: 'lunera-form', data-form-type: 'contact' %}
+
+      {% if form.posted_successfully? %}
+        <div
+          class="lunera-form-success"
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+          data-server-success
+        >
+          {{ 'forms.contact.success' | t }}
+        </div>
+      {% endif %}
+
+      {% if form.errors %}
+        <div
+          class="lunera-form-errors"
+          role="alert"
+          tabindex="-1"
+          data-server-error
+        >
+          {{ 'forms.errors.summary' | t }}
+
+          <ul>
+            {% for field in form.errors %}
+              <li>
+                {% case field %}
+                  {% when 'email' %}
+                    {{ 'forms.errors.invalid_email' | t }}
+
+                  {% when 'name' %}
+                    {{ 'forms.contact.name' | t }}:
+                    {{ 'forms.errors.invalid_field' | t }}
+
+                  {% when 'phone' %}
+                    {{ 'forms.contact.phone' | t }}:
+                    {{ 'forms.errors.invalid_field' | t }}
+
+                  {% when 'body' %}
+                    {{ 'forms.contact.message' | t }}:
+                    {% if form.body == blank %}
+                      {{ 'forms.errors.required' | t }}
+                    {% else %}
+                      {{ 'forms.errors.invalid_field' | t }}
+                    {% endif %}
+
+                  {% else %}
+                    {{ 'forms.errors.submit' | t }}
+                {% endcase %}
+              </li>
+            {% endfor %}
+          </ul>
+
+          <div hidden>
+            {{ form.errors | default_errors }}
+          </div>
+        </div>
+      {% endif %}
+
+      <div
+        class="lunera-form-errors"
+        role="alert"
+        tabindex="-1"
+        data-form-error
+        hidden
+      ></div>
+
+      <div class="lunera-form-grid">
+
+        <div class="lunera-form-field">
+          <label for="{{ contact_id }}-name">
+            {{ 'forms.contact.name' | t }}
+          </label>
+
+          <input
+            type="text"
+            id="{{ contact_id }}-name"
+            name="contact[name]"
+            autocomplete="name"
+            value="{{ form.name | default: customer.name | escape }}"
+            aria-invalid="{% if form.errors contains 'name' %}true{% else %}false{% endif %}"
+            aria-describedby="{{ contact_id }}-name-error"
+          >
+
+          <span
+            id="{{ contact_id }}-name-error"
+            class="lunera-field-error"
+            data-field-error
+            aria-live="polite"
+          >
+            {% if form.errors contains 'name' %}
+              {{ 'forms.errors.invalid_field' | t }}
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="lunera-form-field">
+          <label for="{{ contact_id }}-email">
+            {{ 'forms.contact.email' | t }} *
+          </label>
+
+          <input
+            type="email"
+            id="{{ contact_id }}-email"
+            name="contact[email]"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            value="{{ form.email | default: customer.email | escape }}"
+            required
+            aria-required="true"
+            aria-invalid="{% if form.errors contains 'email' %}true{% else %}false{% endif %}"
+            aria-describedby="{{ contact_id }}-email-error"
+          >
+
+          <span
+            id="{{ contact_id }}-email-error"
+            class="lunera-field-error"
+            data-field-error
+            aria-live="polite"
+          >
+            {% if form.errors contains 'email' %}
+              {% if form.email == blank %}
+                {{ 'forms.errors.required' | t }}
+              {% else %}
+                {{ 'forms.errors.invalid_email' | t }}
+              {% endif %}
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="lunera-form-field lunera-form-full">
+          <label for="{{ contact_id }}-phone">
+            {{ 'forms.contact.phone' | t }}
+          </label>
+
+          <input
+            type="tel"
+            id="{{ contact_id }}-phone"
+            name="contact[phone]"
+            autocomplete="tel"
+            value="{{ form.phone | default: customer.phone | escape }}"
+            aria-invalid="{% if form.errors contains 'phone' %}true{% else %}false{% endif %}"
+            aria-describedby="{{ contact_id }}-phone-error"
+          >
+
+          <span
+            id="{{ contact_id }}-phone-error"
+            class="lunera-field-error"
+            data-field-error
+            aria-live="polite"
+          >
+            {% if form.errors contains 'phone' %}
+              {{ 'forms.errors.invalid_field' | t }}
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="lunera-form-field lunera-form-full">
+          <label for="{{ contact_id }}-message">
+            {{ 'forms.contact.message' | t }} *
+          </label>
+
+          <textarea
+            id="{{ contact_id }}-message"
+            name="contact[body]"
+            rows="6"
+            required
+            aria-required="true"
+            aria-invalid="{% if form.errors contains 'body' %}true{% else %}false{% endif %}"
+            aria-describedby="{{ contact_id }}-message-error"
+          >{{ form.body | escape }}</textarea>
+
+          <span
+            id="{{ contact_id }}-message-error"
+            class="lunera-field-error"
+            data-field-error
+            aria-live="polite"
+          >
+            {% if form.errors contains 'body' %}
+              {% if form.body == blank %}
+                {{ 'forms.errors.required' | t }}
+              {% else %}
+                {{ 'forms.errors.invalid_field' | t }}
+              {% endif %}
+            {% endif %}
+          </span>
+        </div>
+
+      </div>
+
+      <div class="lunera-honeypot" aria-hidden="true">
+        <label for="{{ contact_id }}-website">
+          {{ 'forms.honeypot' | t }}
+        </label>
+
+        <input
+          type="text"
+          id="{{ contact_id }}-website"
+          name="contact[website]"
+          tabindex="-1"
+          autocomplete="off"
+          data-honeypot
+        >
+      </div>
+
+      <p class="lunera-form-note">
+        {{ 'forms.required_note' | t }}
+      </p>
+
+      <div
+        class="lunera-form-success"
+        role="status"
+        aria-live="polite"
+        tabindex="-1"
+        data-form-success
+        hidden
+      ></div>
+
+      <button
+        type="submit"
+        class="lunera-form-submit"
+        data-form-submit
+      >
+        {{ 'forms.contact.submit' | t }}
+      </button>
+
+    {% endform %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}
+

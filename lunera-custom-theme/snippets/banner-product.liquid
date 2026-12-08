@@ -5,22 +5,6 @@
   assign text_select_color = 'product.banner.select_color' | t
   assign text_stock = 'product.banner.available_with_count' | t: count: 'QTY'
 
-  if text_unavailable contains 'translation missing'
-    assign text_unavailable = 'Не доступно'
-  endif
-
-  if text_available contains 'translation missing'
-    assign text_available = 'В наявності'
-  endif
-
-  if text_select_color contains 'translation missing'
-    assign text_select_color = 'Виберіть відтінок'
-  endif
-
-  if text_stock contains 'translation missing'
-    assign text_stock = 'В наявності: QTY шт.'
-  endif
-
   assign banner_product = blank
 
   if product != blank
@@ -60,6 +44,7 @@
     data-available="{{ text_available | escape }}"
     data-stock="{{ text_stock | escape }}"
     data-select-color="{{ text_select_color | escape }}"
+    data-add-to-cart="{{ 'product.banner.add_to_cart' | t | escape }}"
   >
 
     <div class="lunera-gallery">
@@ -90,13 +75,14 @@
           {%- for image in banner_product.images offset: 1 limit: 2 -%}
 
             {%- assign thumbnail_alt = image.alt | default: banner_product.title -%}
+            {%- assign thumbnail_number = forloop.index | plus: 1 -%}
 
             <button
               type="button"
               class="lunera-thumbnail"
               data-image="{{ image | image_url: width: 1200 | escape }}"
               data-image-alt="{{ thumbnail_alt | escape }}"
-              aria-label="Переглянути фото {{ forloop.index | plus: 1 }}"
+              aria-label="{{ 'product.banner.view_image' | t: number: thumbnail_number | escape }}"
             >
 
               {{ image
@@ -138,11 +124,15 @@
         text_select_color: text_select_color
       %}
 
-      <form
-        method="post"
-        action="{{ routes.cart_add_url }}"
-        class="lunera-cart-form"
-      >
+      {% assign product_form_id = 'LuneraProduct-' | append: section.id | append: '-' | append: banner_product.id %}
+
+      {% assign variant_ready = current_variant.available %}
+
+      {% if color_option != blank %}
+        {% assign variant_ready = false %}
+      {% endif %}
+
+      {% form 'product', banner_product, id: product_form_id, class: 'lunera-cart-form lunera-form', data-form-type: 'product', data-product-id: banner_product.id, data-variant-available: variant_ready %}
 
         <input
           type="hidden"
@@ -151,27 +141,182 @@
           value="{{ current_variant.id }}"
         >
 
-        <input type="hidden" name="quantity" value="1">
+        {% if form.errors %}
+          <div
+            class="lunera-form-errors"
+            role="alert"
+            tabindex="-1"
+            data-server-error
+          >
+            {{ 'forms.errors.summary' | t }}
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+
+        <div
+          class="lunera-form-errors"
+          role="alert"
+          tabindex="-1"
+          data-form-error
+          hidden
+        ></div>
+
+        <div class="lunera-product-form-fields">
+
+          <div>
+            <h3>{{ 'forms.product.title' | t }}</h3>
+            <p>{{ 'forms.product.description' | t }}</p>
+          </div>
+
+          <div class="lunera-form-field">
+
+            <label for="{{ product_form_id }}-quantity">
+              {{ 'forms.product.quantity' | t }} *
+            </label>
+
+            <input
+              type="number"
+              id="{{ product_form_id }}-quantity"
+              name="quantity"
+              value="1"
+              min="1"
+              step="1"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="{{ product_form_id }}-quantity-error"
+            >
+
+            <span
+              id="{{ product_form_id }}-quantity-error"
+              class="lunera-field-error"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+          <div class="lunera-form-field">
+
+            <label for="{{ product_form_id }}-reason">
+              {{ 'forms.product.reason' | t }}
+            </label>
+
+            <textarea
+              id="{{ product_form_id }}-reason"
+              name="properties[Reason]"
+              rows="3"
+              maxlength="250"
+              placeholder="{{ 'forms.product.reason_placeholder' | t | escape }}"
+              aria-invalid="false"
+              aria-describedby="{{ product_form_id }}-reason-error"
+            ></textarea>
+
+            <span
+              id="{{ product_form_id }}-reason-error"
+              class="lunera-field-error"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+          <div class="lunera-form-field">
+
+            <label for="{{ product_form_id }}-contact">
+              {{ 'forms.product.preferred_contact' | t }} *
+            </label>
+
+            <select
+              id="{{ product_form_id }}-contact"
+              name="properties[Preferred contact]"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="{{ product_form_id }}-contact-error"
+            >
+
+              <option value="">
+                {{ 'forms.product.select_contact' | t }}
+              </option>
+
+              <option value="{{ 'forms.product.email' | t | escape }}">
+                {{ 'forms.product.email' | t }}
+              </option>
+
+              <option value="{{ 'forms.product.phone' | t | escape }}">
+                {{ 'forms.product.phone' | t }}
+              </option>
+
+              <option value="{{ 'forms.product.no_contact' | t | escape }}">
+                {{ 'forms.product.no_contact' | t }}
+              </option>
+
+            </select>
+
+            <span
+              id="{{ product_form_id }}-contact-error"
+              class="lunera-field-error"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+        <div class="lunera-honeypot" aria-hidden="true">
+
+          <label for="{{ product_form_id }}-website">
+            {{ 'forms.honeypot' | t }}
+          </label>
+
+          <input
+            type="text"
+            id="{{ product_form_id }}-website"
+            tabindex="-1"
+            autocomplete="off"
+            data-honeypot
+          >
+
+        </div>
+
+        <p class="lunera-form-note">
+          {{ 'forms.required_note' | t }}
+        </p>
+
+        <div
+          class="lunera-form-success"
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+          data-form-success
+          hidden
+        ></div>
+
+        {% if color_option == blank and current_variant.available == false %}
+          <p role="status">
+            {{ 'forms.product.unavailable' | t }}
+          </p>
+        {% endif %}
 
         <button
           type="submit"
           class="lunera-cart-button"
-          {% if color_option != blank or current_variant.available == false %}
+          data-form-submit
+          {% unless variant_ready %}
             disabled
-          {% endif %}
+          {% endunless %}
         >
 
-          {%- if color_option != blank -%}
-            Виберіть відтінок
-          {%- elsif current_variant.available -%}
-            До кошика
-          {%- else -%}
-            Не доступно
-          {%- endif -%}
+          {% if color_option != blank %}
+            {{ 'product.banner.select_color' | t }}
+          {% elsif current_variant.available %}
+            {{ 'product.banner.add_to_cart' | t }}
+          {% else %}
+            {{ 'product.banner.not_available' | t }}
+          {% endif %}
 
         </button>
 
-      </form>
+      {% endform %}
 
     </div>
 
@@ -179,7 +324,7 @@
 
 {%- else -%}
 
-  <p>Товар не знайдено</p>
+  <p>{{ 'product.banner.not_found' | t }}</p>
 
 {%- endif -%}
 
@@ -423,6 +568,7 @@
         const stock = banner.querySelector('.lunera-stock');
         const imageContainer = banner.querySelector('.lunera-product-image');
         const cartButton = banner.querySelector('.lunera-cart-button');
+        const productForm = banner.querySelector('.lunera-cart-form');
         const selectedVariant = banner.querySelector('.lunera-selected-variant');
 
         let imageRequest = 0;
@@ -515,6 +661,8 @@
 
           button.addEventListener('click', () => {
 
+            if (productForm?.getAttribute('aria-busy') === 'true') return;
+
             buttons.forEach(btn => {
 
               btn.classList.remove('active');
@@ -533,7 +681,24 @@
             const available = button.dataset.available === 'true';
             const tracked = button.dataset.tracked === 'true';
 
-            const unavailable = !available || (tracked && qty <= 0);
+            const unavailable = !available;
+
+            if (productForm) {
+              productForm.dataset.variantAvailable = String(!unavailable);
+
+              const successBox = productForm.querySelector('[data-form-success]');
+              const errorBox = productForm.querySelector('[data-form-error]');
+
+              if (successBox) {
+                successBox.hidden = true;
+                successBox.textContent = '';
+              }
+
+              if (errorBox) {
+                errorBox.hidden = true;
+                errorBox.textContent = '';
+              }
+            }
 
             if (selectedVariant) {
               selectedVariant.value = button.dataset.variantId;
@@ -548,7 +713,7 @@
                 stock.textContent = banner.dataset.unavailable;
                 stock.classList.add('out-of-stock');
 
-              } else if (tracked) {
+              } else if (tracked && qty > 0) {
 
                 stock.textContent = banner.dataset.stock.replace('QTY', String(qty));
                 stock.classList.add('in-stock');
@@ -568,7 +733,7 @@
 
               cartButton.textContent = unavailable
                 ? banner.dataset.unavailable
-                : 'До кошика';
+                : banner.dataset.addToCart;
 
             }
 

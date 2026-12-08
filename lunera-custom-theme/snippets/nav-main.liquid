@@ -1,14 +1,26 @@
+
 <nav class="main-nav" aria-label="{{ 'a11y.main_nav' | t | escape }}">
   <ul class="main-nav__list">
+
     <li>
       <a href="{{ routes.root_url }}">
         {{ 'header.home' | t }}
       </a>
     </li>
+
     <li>
       <a href="{{ routes.all_products_collection_url }}">
         {{ 'header.catalog' | t }}
       </a>
     </li>
+
+    {% if pages['contact'] != blank %}
+      <li>
+        <a href="{{ pages['contact'].url }}">
+          {{ 'header.contact' | t }}
+        </a>
+      </li>
+    {% endif %}
+
   </ul>
 </nav>
