@@ -1,3 +1,11 @@
+
+
+
+
+
+
+
+
 {%- liquid
   assign product = section.settings.product
   if product == null
@@ -6,6 +14,7 @@
 -%}
 
 <product-info
+  class="tw-block{% if section.settings.dark_mode %} dark{% endif %}"
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="false"
@@ -15,11 +24,9 @@
   {% endif %}
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
-  {{ 'section-featured-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
-  {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
   {% unless section.settings.product.has_only_default_variant %}
     {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
@@ -27,19 +34,6 @@
     {{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
   {% endunless %}
 
-  {%- style -%}
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-    }
-
-    @media screen and (min-width: 750px) {
-      .section-{{ section.id }}-padding {
-        padding-top: {{ section.settings.padding_top }}px;
-        padding-bottom: {{ section.settings.padding_bottom }}px;
-      }
-    }
-  {%- endstyle -%}
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
@@ -71,27 +65,22 @@
   {%- unless placeholder -%}
     <product-component view-event-payload="{{ product | standard_event_data: 'view' | escape }}">
   {%- endunless -%}
-  <section class="color-{{ section.settings.color_scheme }} {% if section.settings.secondary_background %}background-secondary{% else %}gradient{% endif %}">
-    <div class="page-width section-{{ section.id }}-padding{% if section.settings.secondary_background %} isolate{% endif %}">
-      <div class="featured-product product product--{{ section.settings.media_size }} grid grid--1-col gradient color-{{ section.settings.color_scheme }} product--{{ section.settings.media_position }}{% if section.settings.secondary_background == false %} isolate{% endif %} {% if product.media.size > 0 or section.settings.product == blank %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
-        <div class="grid__item product__media-wrapper">
+  <section class="{% if section.settings.dark_mode %}color-scheme-4{% else %}color-{{ section.settings.color_scheme }}{% endif %} tw-text-lunera-dark dark:!tw-bg-lunera-dark dark:!tw-text-white {% if section.settings.secondary_background %}tw-bg-lunera-light{% else %}tw-bg-white{% endif %}">
+    <div class="tw-mx-auto tw-max-w-page tw-px-8 tw-pt-section-{{ section.settings.padding_top }} tw-pb-section-{{ section.settings.padding_bottom }}">
+      <div class="featured-product tw-grid tw-grid-cols-1 tw-gap-10 {% if product.media.size > 0 or placeholder %}{% case section.settings.media_size %}{% when 'small' %}md:tw-grid-cols-5{% when 'large' %}md:tw-grid-cols-5{% else %}md:tw-grid-cols-2{% endcase %}{% endif %}">
+        <div class="product__media-wrapper tw-min-w-0 {% if product.media.size > 0 or placeholder %}{% case section.settings.media_size %}{% when 'small' %}md:tw-col-span-2{% when 'large' %}md:tw-col-span-3{% endcase %}{% endif %} {% if section.settings.media_position == 'right' %}md:tw-order-last{% endif %}">
           {%- unless placeholder -%}
             {% render 'product-media-gallery', product: product, variant_images: variant_images, limit: 1 %}
           {%- else -%}
-            <div class="product__media-item">
-              <div
-                class="product-media-container global-media-settings gradient{% if section.settings.constrain_to_viewport %} constrain-height{% endif %}"
-                style="--ratio: 1.0; --preview-ratio: 1.0;"
-              >
-                {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-              </div>
+            <div class="tw-aspect-square tw-overflow-hidden tw-rounded-2xl tw-bg-white">
+              {{ 'product-apparel-1' | placeholder_svg_tag: 'tw-block tw-w-full tw-h-full' }}
             </div>
           {%- endunless -%}
         </div>
-        <div class="product__info-wrapper grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <div class="tw-min-w-0 {% if product.media.size > 0 or placeholder %}{% case section.settings.media_size %}{% when 'small' %}md:tw-col-span-3{% when 'large' %}md:tw-col-span-2{% endcase %}{% endif %}">
           <section
             id="ProductInfo-{{ section.id }}"
-            class="product__info-container"
+            class="tw-flex tw-flex-col tw-gap-6 tw-text-2xl"
             data-section="{{ section.id }}"
             data-url="{{ product.url }}"
           >
@@ -103,13 +92,13 @@
                   {% render block %}
                 {%- when 'text' -%}
                   <p
-                    class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
+                    class="tw-m-0 tw-text-2xl{% if block.settings.text_style == 'uppercase' %} tw-uppercase tw-tracking-widest{% elsif block.settings.text_style == 'subtitle' %} tw-font-medium{% endif %}"
                     {{ block.shopify_attributes }}
                   >
                     {{- block.settings.text -}}
                   </p>
                 {%- when 'title' -%}
-                  <h2 class="product__title {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
+                  <h2 class="tw-m-0 tw-font-semibold tw-leading-tight tw-text-lunera-dark dark:tw-text-white {% case block.settings.heading_size %}{% when 'h2' %}tw-text-4xl{% when 'h0' %}tw-text-6xl{% when 'hxl' %}tw-text-7xl{% when 'hxxl' %}tw-text-8xl{% else %}tw-text-5xl{% endcase %}" {{ block.shopify_attributes }}>
                     {%- unless placeholder -%}
                       {{ product.title | escape }}
                     {%- else -%}
@@ -123,7 +112,7 @@
                       placeholder: placeholder,
                       use_variant: true,
                       show_badges: true,
-                      price_class: 'price--large'
+                      price_class: 'price--large dark:!tw-text-white'
                     -%}
                   </div>
                   {%- if product.quantity_price_breaks_configured? -%}
@@ -132,7 +121,7 @@
                     </div>
                   {%- endif -%}
                   {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
-                    <div class="product__tax caption rte">
+                    <div class="tw-text-xl tw-opacity-80">
                       {%- if cart.duties_included and cart.taxes_included -%}
                         {{ 'products.product.duties_and_taxes_included' | t }}
                       {%- elsif cart.taxes_included -%}
@@ -155,7 +144,7 @@
                   {%- endunless -%}
                 {%- when 'sku' -%}
                   <p
-                    class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
+                    class="tw-m-0 tw-text-xl product__sku{% if block.settings.text_style == 'uppercase' %} tw-uppercase tw-tracking-widest{% elsif block.settings.text_style == 'subtitle' %} tw-font-medium{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
                     id="Sku-{{ section.id }}"
                     role="status"
                     {{ block.shopify_attributes }}
@@ -180,7 +169,7 @@
                       {%- endif -%}
                     </span>
                     <label
-                      class="quantity__label form__label"
+                      class="quantity__label tw-block tw-mb-3 tw-font-medium"
                       for="Quantity-{{ section.id }}"
                       aria-labelledby="quantity-label-{{ section.id }}"
                     >
@@ -195,8 +184,8 @@
                       </span>
                     </label>
                     <div class="price-per-item__container">
-                      <quantity-input class="quantity">
-                        <button class="quantity__button" name="minus" type="button">
+                      <quantity-input class="quantity tw-rounded-lg dark:tw-ring-1 dark:tw-ring-neutral-400">
+                        <button class="quantity__button dark:!tw-text-white hover:tw-bg-lunera-light dark:hover:tw-bg-neutral-700" name="minus" type="button">
                           <span class="visually-hidden">
                             {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
                           </span>
@@ -205,7 +194,7 @@
                           </span>
                         </button>
                         <input
-                          class="quantity__input"
+                          class="quantity__input tw-text-center dark:!tw-text-white"
                           type="number"
                           name="quantity"
                           id="Quantity-{{ section.id }}"
@@ -220,7 +209,7 @@
                           value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
                           form="{{ product_form_id }}"
                         >
-                        <button class="quantity__button" name="plus" type="button">
+                        <button class="quantity__button dark:!tw-text-white hover:tw-bg-lunera-light dark:hover:tw-bg-neutral-700" name="plus" type="button">
                           <span class="visually-hidden">
                             {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
                           </span>
@@ -419,34 +408,21 @@
                   {{ block.settings.custom_liquid }}
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
-                    <div class="rating-wrapper">
-                      {% liquid
-                        assign rating_decimal = 0
-                        assign decimal = product.metafields.reviews.rating.value.rating | modulo: 1
-                        if decimal >= 0.3 and decimal <= 0.7
-                          assign rating_decimal = 0.5
-                        elsif decimal > 0.7
-                          assign rating_decimal = 1
-                        endif
-                      %}
+                    <div class="tw-flex tw-items-center tw-gap-3">
                       <div
                         class="rating"
                         role="img"
                         aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: product.metafields.reviews.rating.value, rating_max: product.metafields.reviews.rating.value.scale_max }}"
                       >
-                        <span
-                          aria-hidden="true"
-                          class="rating-star"
-                          style="--rating: {{ product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
-                        ></span>
+                        <span aria-hidden="true" class="tw-text-amber-500">{% assign full_stars = product.metafields.reviews.rating.value.rating | round %}{% for star in (1..5) %}{% if star <= full_stars %}★{% else %}☆{% endif %}{% endfor %}</span>
                       </div>
-                      <p class="rating-text caption">
+                      <p class="tw-m-0 tw-text-xl">
                         <span aria-hidden="true">
                           {{- product.metafields.reviews.rating.value }} /
                           {{ product.metafields.reviews.rating.value.scale_max -}}
                         </span>
                       </p>
-                      <p class="rating-count caption">
+                      <p class="tw-m-0 tw-text-xl">
                         <span aria-hidden="true">({{ product.metafields.reviews.rating_count }})</span>
                         <span class="visually-hidden">
                           {{- product.metafields.reviews.rating_count }}
@@ -465,7 +441,7 @@
               {% else %}
                 href="{{ product.url }}"
               {% endif %}
-              class="link product__view-details animate-arrow"
+              class="tw-inline-flex tw-items-center tw-gap-3 tw-underline tw-text-lunera-dark dark:tw-text-white"
             >
               {{ 'products.product.view_full_details' | t }}
               {{- 'icon-arrow.svg' | inline_asset_content -}}
@@ -511,7 +487,10 @@
   "tag": "section",
   "class": "section section-featured-product",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "blocks": [
     {
@@ -1396,6 +1375,12 @@
       "label": "t:sections.featured-product.settings.product.label"
     },
     {
+      "type": "checkbox",
+      "id": "dark_mode",
+      "label": "Dark mode",
+      "default": false
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
@@ -1560,3 +1545,6 @@
   ]
 }
 {% endschema %}
+
+
+
