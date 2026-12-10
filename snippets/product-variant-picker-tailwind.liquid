@@ -1,0 +1,89 @@
+{%- doc -%}
+  Renders a product variant picker as buttons, swatches, or dropdowns.
+
+  @param {product} product - The product whose options and selected variant are rendered.
+  @param {block} block - The variant-picker block and its picker settings.
+  @param {string} product_form_id - The ID of the product form associated with the picker inputs.
+  @param {object} [section] - The current product section context, supplied implicitly when rendered from that section and used to namespace picker controls.
+
+  @example
+  {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+{%- enddoc -%}
+{%- unless product.has_only_default_variant -%}
+  <variant-selects
+    id="variant-selects-{{ section.id }}"
+    data-section="{{ section.id }}"
+    data-product-handle="{{ product.handle }}"
+    data-product-title="{{ product.title | escape }}"
+    data-product-id="{{ product.id }}"
+    data-currency-code="{{ cart.currency.iso_code }}"
+    data-selected-price-amount="{{ product.selected_or_first_available_variant.price | default: 0 | money_amount | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign swatch_count = option.values | map: 'swatch' | compact | size
+        assign picker_type = block.settings.picker_type
+
+        if swatch_count > 0 and block.settings.swatch_shape != 'none'
+          if block.settings.picker_type == 'dropdown'
+            assign picker_type = 'swatch_dropdown'
+          else
+            assign picker_type = 'swatch'
+          endif
+        endif
+      -%}
+      {%- if picker_type == 'swatch' -%}
+        <fieldset class="js product-form__input product-form__input--swatch tw-border-0 tw-p-0 tw-mb-4">
+          <legend class="tw-block tw-mb-2 tw-font-medium">
+            {{ option.name | escape }}:
+            <span data-selected-value>
+              {{- option.selected_value | escape -}}
+            </span>
+          </legend>
+          {% render 'product-variant-options-tailwind',
+            option: option,
+            block: block,
+            picker_type: picker_type
+          %}
+        </fieldset>
+      {%- elsif picker_type == 'button' -%}
+        <fieldset class="js product-form__input product-form__input--pill tw-border-0 tw-p-0 tw-mb-4">
+          <legend class="tw-block tw-mb-2 tw-font-medium">{{ option.name | escape }}</legend>
+          {% render 'product-variant-options-tailwind',
+            option: option,
+            block: block,
+            picker_type: picker_type
+          %}
+        </fieldset>
+      {%- else -%}
+        <div class="product-form__input product-form__input--dropdown tw-mb-4">
+          <label class="tw-block tw-mb-2 tw-font-medium" for="Option-{{ section.id }}-{{ forloop.index0 }}">
+            {{ option.name | escape }}
+          </label>
+          <div class="tw-relative">
+            <select
+              id="Option-{{ section.id }}-{{ forloop.index0 }}"
+              class="tw-w-full tw-rounded-md tw-border tw-border-neutral-400 tw-bg-white tw-p-3 tw-text-lunera-dark"
+              name="options[{{ option.name | escape }}]"
+              form="{{ product_form_id }}"
+            >
+              {% render 'product-variant-options-tailwind',
+                option: option,
+                block: block,
+                picker_type: picker_type
+              %}
+            </select>
+            <span class="tw-hidden">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <script type="application/json" data-selected-variant>
+      {{ product.selected_or_first_available_variant | json }}
+    </script>
+  </variant-selects>
+{%- endunless -%}
