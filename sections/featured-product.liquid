@@ -23,14 +23,9 @@
     data-zoom-on-hover
   {% endif %}
 >
-  {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
-  {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
   {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
   {% unless section.settings.product.has_only_default_variant %}
-    {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
-    {{ 'component-swatch.css' | asset_url | stylesheet_tag }}
-    {{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
   {% endunless %}
 
 
@@ -69,7 +64,7 @@
       <div class="featured-product tw-grid tw-grid-cols-1 tw-gap-10 {% if product.media.size > 0 or placeholder %}{% case section.settings.media_size %}{% when 'small' %}md:tw-grid-cols-5{% when 'large' %}md:tw-grid-cols-5{% else %}md:tw-grid-cols-2{% endcase %}{% endif %}">
         <div class="product__media-wrapper tw-min-w-0 {% if product.media.size > 0 or placeholder %}{% case section.settings.media_size %}{% when 'small' %}md:tw-col-span-2{% when 'large' %}md:tw-col-span-3{% endcase %}{% endif %} {% if section.settings.media_position == 'right' %}md:tw-order-last{% endif %}">
           {%- unless placeholder -%}
-            {% render 'product-media-gallery', product: product, variant_images: variant_images, limit: 1 %}
+            {% render 'product-media-gallery-tailwind', product: product, variant_images: variant_images, limit: 1 %}
           {%- else -%}
             <div class="tw-aspect-square tw-overflow-hidden tw-rounded-2xl tw-bg-white">
               {{ 'product-apparel-1' | placeholder_svg_tag: 'tw-block tw-w-full tw-h-full' }}
@@ -106,7 +101,7 @@
                   </h2>
                 {%- when 'price' -%}
                   <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
-                    {%- render 'price',
+                    {%- render 'price-tailwind',
                       product: product,
                       placeholder: placeholder,
                       use_variant: true,
@@ -391,7 +386,7 @@
                     surface: 'product_page'
                   -%}
                 {%- when 'variant_picker' -%}
-                  {% render 'product-variant-picker',
+                  {% render 'product-variant-picker-tailwind',
                     product: product,
                     block: block,
                     product_form_id: product_form_id
@@ -448,7 +443,7 @@
           </section>
         </div>
       </div>
-      {% render 'product-media-modal', product: product, variant_images: variant_images %}
+      {% render 'product-media-modal-tailwind', product: product, variant_images: variant_images %}
     </div>
   </section>
   {%- unless placeholder -%}

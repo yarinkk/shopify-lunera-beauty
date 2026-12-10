@@ -1,0 +1,57 @@
+{%- doc -%}
+  Renders a product media modal.
+
+  @param {string[]} variant_images - Image URLs for product images associated with a variant.
+  @param {product} [product] - The product whose media is rendered. Uses the current product when omitted.
+  @param {object} [section] - The current product section context, supplied implicitly when rendered from that section and used for gallery IDs, behavior, and presentation.
+
+  @example
+  {% render 'product-media-modal', product: product, variant_images: variant_images %}
+{%- enddoc -%}
+
+<product-modal id="ProductModal-{{ section.id }}" class="media-modal tw-fixed tw-inset-0 tw-invisible tw-opacity-0 tw-z-50 open:tw-visible open:tw-opacity-100 {% if section.settings.dark_mode %}tw-dark{% endif %}">
+  <div
+    class="tw-flex tw-items-center tw-h-screen tw-bg-white dark:tw-bg-lunera-dark"
+    role="dialog"
+    aria-label="{{ 'products.modal.label' | t }}"
+    aria-modal="true"
+    tabindex="-1"
+  >
+    <button
+      id="ModalClose-{{ section.id }}"
+      type="button"
+      class="tw-fixed tw-top-8 tw-right-8 tw-z-10 tw-flex tw-items-center tw-justify-center tw-w-16 tw-h-16 tw-rounded-full tw-border tw-border-neutral-300 tw-bg-white tw-text-lunera-dark tw-cursor-pointer"
+      aria-label="{{ 'accessibility.close' | t }}"
+    >
+      {{ 'icon-close.svg' | inline_asset_content }}
+    </button>
+
+    <div
+      class="product-media-modal__content tw-w-full tw-max-h-screen tw-overflow-auto tw-p-8 md:tw-p-16"
+      role="document"
+      aria-label="{{ 'products.modal.label' | t }}"
+      tabindex="0"
+    >
+      {%- liquid
+        if product.selected_or_first_available_variant.featured_media != null
+          assign media = product.selected_or_first_available_variant.featured_media
+          render 'product-media-tailwind', media: media, loop: section.settings.enable_video_looping, variant_image: section.settings.hide_variants
+        endif
+      -%}
+
+      {%- for media in product.media -%}
+        {%- liquid
+          if section.settings.hide_variants and variant_images contains media.src or variant_images contains media.id
+            assign variant_image = true
+          else
+            assign variant_image = false
+          endif
+
+          unless media.id == product.selected_or_first_available_variant.featured_media.id
+            render 'product-media-tailwind', media: media, loop: section.settings.enable_video_looping, variant_image: variant_image
+          endunless
+        -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</product-modal>

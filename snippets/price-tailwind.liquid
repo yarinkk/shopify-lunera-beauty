@@ -1,0 +1,119 @@
+
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  elsif placeholder
+    assign target = null
+  else
+    assign target = product
+  endif
+
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 1999
+  assign available = target.available | default: false
+  assign money_price = price | money
+  assign money_price_min = product.price_min | money
+  assign money_price_max = product.price_max | money
+  assign on_sale = false
+
+  if compare_at_price > price
+    assign on_sale = true
+  endif
+
+  if settings.currency_code_enabled
+    assign money_price = price | money_with_currency
+    assign money_price_min = product.price_min | money_with_currency
+    assign money_price_max = product.price_max | money_with_currency
+  endif
+
+  if target == product and product.price_varies
+    assign money_price = 'products.product.price.from_price_html' | t: price: money_price
+  endif
+-%}
+
+{%- unless target == null and placeholder == null -%}
+  <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-4 tw-text-lunera-dark dark:tw-text-white">
+    <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-3 tw-text-3xl tw-font-medium">
+
+      {%- if product.quantity_price_breaks_configured? -%}
+
+        {%- if show_compare_at_price and compare_at_price -%}
+          {%- unless product.price_varies == false and product.compare_at_price_varies -%}
+            <span class="tw-sr-only">
+              {{ 'products.product.price.regular_price' | t }}
+            </span>
+            <s class="tw-text-xl tw-text-neutral-500 dark:tw-text-neutral-300">
+              {% if settings.currency_code_enabled %}
+                {{ compare_at_price | money_with_currency }}
+              {% else %}
+                {{ compare_at_price | money }}
+              {% endif %}
+            </s>
+          {%- endunless -%}
+        {%- endif -%}
+
+        <span class="tw-sr-only">
+          {{ 'products.product.price.regular_price' | t }}
+        </span>
+
+        <span>
+          {{ 'products.product.volume_pricing.price_range'
+            | t: minimum: money_price_min, maximum: money_price_max
+          }}
+        </span>
+
+      {%- elsif on_sale -%}
+
+        {%- unless product.price_varies == false and product.compare_at_price_varies -%}
+          <span class="tw-sr-only">
+            {{ 'products.product.price.regular_price' | t }}
+          </span>
+
+          <s class="tw-text-xl tw-text-neutral-500 dark:tw-text-neutral-300">
+            {% if settings.currency_code_enabled %}
+              {{ compare_at_price | money_with_currency }}
+            {% else %}
+              {{ compare_at_price | money }}
+            {% endif %}
+          </s>
+        {%- endunless -%}
+
+        <span class="tw-sr-only">
+          {{ 'products.product.price.sale_price' | t }}
+        </span>
+
+        <span class="tw-font-semibold">
+          {{ money_price }}
+        </span>
+
+      {%- else -%}
+
+        <span class="tw-sr-only">
+          {{ 'products.product.price.regular_price' | t }}
+        </span>
+
+        <span>{{ money_price }}</span>
+
+      {%- endif -%}
+
+      {%- if product.selected_or_first_available_variant.unit_price_measurement -%}
+        {% render 'unit-price',
+          price: product.selected_or_first_available_variant.unit_price,
+          measurement: product.selected_or_first_available_variant.unit_price_measurement
+        %}
+      {%- endif -%}
+    </div>
+
+    {%- if show_badges -%}
+      {%- if available == false -%}
+        <span class="tw-rounded-full tw-bg-neutral-700 tw-px-4 tw-py-2 tw-text-lg tw-font-medium tw-text-white">
+          {{ 'products.product.sold_out' | t }}
+        </span>
+      {%- elsif on_sale -%}
+        <span class="tw-rounded-full tw-bg-lunera-dark tw-px-4 tw-py-2 tw-text-lg tw-font-medium tw-text-white dark:tw-bg-white dark:tw-text-lunera-dark">
+          {{ 'products.product.on_sale' | t }}
+        </span>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endunless -%}
