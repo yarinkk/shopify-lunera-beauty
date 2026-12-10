@@ -14,7 +14,7 @@
 -%}
 
 <product-info
-  class="tw-block{% if section.settings.dark_mode %} dark{% endif %}"
+  class="tw-block{% if section.settings.dark_mode %} tw-dark{% endif %}"
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="false"
@@ -24,7 +24,6 @@
   {% endif %}
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
-  {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
   {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
@@ -1545,6 +1544,3 @@
   ]
 }
 {% endschema %}
-
-
-
