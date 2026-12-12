@@ -1,0 +1,36 @@
+{%- doc -%}
+  Renders an image, video, external video, or 3D model in a product media modal.
+
+  @param {media} media - The product media to render.
+  @param {boolean} [loop] - Whether videos should loop. Defaults to false.
+  @param {boolean} [variant_image] - Whether the media is associated with a product variant. Defaults to false.
+
+  @example
+  {% render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: true %}
+{%- enddoc -%}
+
+{%- if media.media_type == 'image' -%}
+  <img
+    class="tw-block tw-w-full tw-h-auto tw-max-w-page tw-mx-auto tw-mb-6 tw-object-contain"
+    srcset="
+      {%- if media.preview_image.width >= 550 -%}{{ media.preview_image | image_url: width: 550 }} 550w,{%- endif -%}
+      {%- if media.preview_image.width >= 1100 -%}{{ media.preview_image | image_url: width: 1100 }} 1100w,{%- endif -%}
+      {%- if media.preview_image.width >= 1445 -%}{{ media.preview_image | image_url: width: 1445 }} 1445w,{%- endif -%}
+      {%- if media.preview_image.width >= 1680 -%}{{ media.preview_image | image_url: width: 1680 }} 1680w,{%- endif -%}
+      {%- if media.preview_image.width >= 2048 -%}{{ media.preview_image | image_url: width: 2048 }} 2048w,{%- endif -%}
+      {%- if media.preview_image.width >= 2200 -%}{{ media.preview_image | image_url: width: 2200 }} 2200w,{%- endif -%}
+      {%- if media.preview_image.width >= 2890 -%}{{ media.preview_image | image_url: width: 2890 }} 2890w,{%- endif -%}
+      {%- if media.preview_image.width >= 4096 -%}{{ media.preview_image | image_url: width: 4096 }} 4096w,{%- endif -%}
+      {{ media.preview_image | image_url }} {{ media.preview_image.width }}w
+    "
+    sizes="(min-width: 750px) calc(100vw - 22rem), 1100px"
+    src="{{ media.preview_image | image_url: width: 1445 }}"
+    alt="{{ media.alt | escape }}"
+    loading="lazy"
+    width="1100"
+    height="{{ 1100 | divided_by: media.preview_image.aspect_ratio | ceil }}"
+    data-media-id="{{ media.id }}"
+  >
+{%- else -%}
+  {% render 'product-media', media: media, loop: loop, variant_image: variant_image %}
+{%- endif -%}

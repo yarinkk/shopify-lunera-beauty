@@ -130,11 +130,83 @@
         "show_text_below": true,
         "accessibility_info": "Slideshow about our brand"
       }
+    },
+    "featured_product_BP3qT3": {
+      "type": "featured-product",
+      "blocks": {
+        "text_4QW8bJ": {
+          "type": "text",
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title_mdzPix": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_7p8VGm": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_CC4itb": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector_Jez3xA": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_LzBGeh": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "share_xWMcEY": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "text_4QW8bJ",
+        "title_mdzPix",
+        "price_7p8VGm",
+        "variant_picker_CC4itb",
+        "quantity_selector_Jez3xA",
+        "buy_buttons_LzBGeh",
+        "share_xWMcEY"
+      ],
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "product": "lunera-velvet-lip-oil",
+        "dark_mode": true,
+        "color_scheme": "",
+        "secondary_background": false,
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
     "image_banner",
     "featured_collection",
-    "slideshow_ptzMwb"
+    "slideshow_ptzMwb",
+    "featured_product_BP3qT3"
   ]
 }

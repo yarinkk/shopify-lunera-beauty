@@ -1,0 +1,266 @@
+.lunera-contact {
+  padding: 80px 24px;
+  background: #f8f3ef;
+  color: #49352f;
+}
+
+.lunera-contact-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.lunera-contact-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.lunera-form-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #79564e;
+  margin-bottom: 15px;
+}
+
+.lunera-contact-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+.lunera-contact-heading p {
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #81736d;
+}
+
+.lunera-form {
+  position: relative;
+}
+
+.lunera-contact .lunera-form {
+  padding: 40px;
+  background: #ffffff;
+  border: 1px solid #e8dfda;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(73, 53, 47, 0.05);
+}
+
+.lunera-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.lunera-form-full {
+  grid-column: 1 / -1;
+}
+
+.lunera-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lunera-form-field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #49352f;
+}
+
+.lunera-form-field input,
+.lunera-form-field textarea,
+.lunera-form-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 16px;
+  border: 1px solid #d6c7bf;
+  border-radius: 12px;
+  background: #fffaf7;
+  color: #49352f;
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+.lunera-form-field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.lunera-form-field input:focus,
+.lunera-form-field textarea:focus,
+.lunera-form-field select:focus {
+  border-color: #79564e;
+  outline: 2px solid #79564e;
+  outline-offset: 2px;
+}
+
+.lunera-form-field [aria-invalid="true"] {
+  border-color: #a52d46;
+  background: #fff5f5;
+}
+
+.lunera-field-error {
+  color: #a52d46;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lunera-field-error:empty {
+  display: none;
+}
+
+.lunera-form-errors,
+.lunera-form-success {
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin: 18px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.lunera-form-errors {
+  background: #fff0f0;
+  border: 1px solid #dba2a9;
+  color: #922c40;
+}
+
+.lunera-form-success {
+  background: #eef5ed;
+  border: 1px solid #a9c4a7;
+  color: #355d39;
+}
+
+.lunera-form-errors:focus,
+.lunera-form-success:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.lunera-form-errors ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.lunera-form [hidden] {
+  display: none !important;
+}
+
+.lunera-form-note {
+  font-size: 12px;
+  color: #81736d;
+  margin: 20px 0;
+}
+
+.lunera-form-submit {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 15px 30px;
+  border: 0;
+  border-radius: 30px;
+  background: #79564e;
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.lunera-form-submit:hover:not(:disabled) {
+  background: #604139;
+}
+
+.lunera-form-submit:focus-visible,
+.lunera-cart-button:focus-visible {
+  outline: 2px solid #79564e;
+  outline-offset: 4px;
+}
+
+.lunera-form-submit:disabled,
+.lunera-form[aria-busy="true"] button[type="submit"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lunera-honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lunera-product-form-fields {
+  display: grid;
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.lunera-product-form-fields textarea {
+  min-height: 90px;
+}
+
+.lunera-product-form-fields input[type="number"] {
+  max-width: 120px;
+}
+
+.lunera-cart-properties {
+  margin: 12px 0;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid #e8dfda;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.lunera-cart-properties p {
+  margin: 4px 0;
+}
+
+@media screen and (max-width: 749px) {
+  .lunera-contact {
+    padding: 45px 16px;
+  }
+
+  .lunera-contact .lunera-form {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .lunera-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .lunera-form-field input,
+  .lunera-form-field textarea,
+  .lunera-form-field select {
+    font-size: 16px;
+  }
+
+  .lunera-contact-heading {
+    margin-bottom: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lunera-form *,
+  .lunera-form *::before,
+  .lunera-form *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

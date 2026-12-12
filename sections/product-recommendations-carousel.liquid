@@ -1,0 +1,119 @@
+
+{{ 'product-recommendations-carousel.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-recommendations-carousel.js' | asset_url }}" defer="defer"></script>
+
+{% if product != blank %}
+  <recommendations-carousel
+    class="recommendations-carousel page-width"
+    data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&amp;product_id={{ product.id }}&amp;limit={{ section.settings.products_limit }}&amp;intent=related"
+  >
+    {% if recommendations.performed and recommendations.products_count > 0 %}
+      <div class="recommendations-carousel__header">
+        <h2 class="recommendations-carousel__heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+
+        <div class="recommendations-carousel__controls">
+          <button
+            type="button"
+            class="recommendations-carousel__button"
+            data-prev
+            aria-label="Попередні товари"
+          >
+            &#8592;
+          </button>
+
+          <button
+            type="button"
+            class="recommendations-carousel__button"
+            data-next
+            aria-label="Наступні товари"
+          >
+            &#8594;
+          </button>
+        </div>
+      </div>
+
+      <div class="recommendations-carousel__track" data-track>
+        {% for recommended_product in recommendations.products %}
+          <a
+            href="{{ recommended_product.url }}"
+            class="recommendations-carousel__card"
+          >
+            <div class="recommendations-carousel__image">
+              {% if recommended_product.featured_image %}
+                {{
+                  recommended_product.featured_image
+                  | image_url: width: 600
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '200, 300, 400, 600',
+                    sizes: '(min-width: 990px) 25vw, 50vw'
+                }}
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag }}
+              {% endif %}
+
+              {% unless recommended_product.available %}
+                <span class="recommendations-carousel__badge">
+                  Немає в наявності
+                </span>
+              {% elsif recommended_product.compare_at_price > recommended_product.price %}
+                <span class="recommendations-carousel__badge">
+                  Знижка
+                </span>
+              {% endunless %}
+            </div>
+
+            <div class="recommendations-carousel__info">
+              <h3 class="recommendations-carousel__title">
+                {{ recommended_product.title | escape }}
+              </h3>
+
+              <div class="recommendations-carousel__price">
+                <span>{{ recommended_product.price | money }}</span>
+
+                {% if recommended_product.compare_at_price > recommended_product.price %}
+                  <s>{{ recommended_product.compare_at_price | money }}</s>
+                {% endif %}
+              </div>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </recommendations-carousel>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Recommendations carousel",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Вам також може сподобатися"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Number of products",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recommendations carousel"
+    }
+  ]
+}
+{% endschema %}

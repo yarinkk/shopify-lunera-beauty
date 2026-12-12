@@ -1,0 +1,43 @@
+{%- assign card_alt = product.featured_image.alt | default: product.title -%}
+
+<article class="product-card">
+
+  <a class="product-card__image"
+     href="{{ product.url }}">
+
+    {%- if product.featured_image != blank -%}
+      {{ product.featured_image
+        | image_url: width: 800
+        | image_tag:
+          widths: '240, 360, 480, 800',
+          sizes: '(min-width: 990px) 25vw, 50vw',
+          loading: 'lazy',
+          alt: card_alt
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'product-placeholder' }}
+    {%- endif -%}
+
+  </a>
+
+  <div class="product-card__info">
+
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">
+        {{ product.title | escape }}
+      </a>
+    </h3>
+
+    <div class="product-card__price">
+
+      {%- if product.compare_at_price > product.price -%}
+        <s>{{ product.compare_at_price | money }}</s>
+      {%- endif -%}
+
+      <span>{{ product.price | money }}</span>
+
+    </div>
+
+  </div>
+
+</article>

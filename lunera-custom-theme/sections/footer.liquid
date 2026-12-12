@@ -1,0 +1,23 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-inner">
+
+    <div class="footer-brand">
+      {%- render 'logo' -%}
+
+      <p class="footer-description">
+        {{ 'footer.description' | t }}
+      </p>
+    </div>
+
+    {%- render 'nav-footer' -%}
+
+    <div class="footer-bottom">
+      <small>
+        &copy; {{ 'now' | date: '%Y' }}
+        {{ shop.name | escape }}.
+        {{ 'footer.copyright' | t }}
+      </small>
+    </div>
+
+  </div>
+</footer>

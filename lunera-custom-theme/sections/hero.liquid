@@ -1,0 +1,47 @@
+{%- liquid
+  assign button_label = 'hero.button' | t
+-%}
+
+<section class="hero" aria-labelledby="page-title">
+
+  <div class="hero-media">
+    <img
+      src="{{ 'hero-banner.webp' | asset_url }}"
+      alt="Колекція олій для губ Lunera Beauty"
+      class="hero-image"
+      width="1920"
+      height="767"
+      loading="eager"
+      fetchpriority="high"
+    >
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-inner">
+
+    <div class="hero-content">
+
+      <p class="hero-eyebrow">
+        {{ 'hero.eyebrow' | t }}
+      </p>
+
+      <h1 id="page-title">
+        {{ 'hero.title' | t }}
+      </h1>
+
+      <p class="hero-description">
+        {{ 'hero.description' | t }}
+      </p>
+
+      {%- render 'button-link',
+        url: routes.all_products_collection_url,
+        label: button_label,
+        button_class: 'button--light'
+      -%}
+
+    </div>
+
+  </div>
+
+</section>

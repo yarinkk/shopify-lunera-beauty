@@ -1,0 +1,7 @@
+<span class="tw-inline-flex tw-h-10 tw-w-10 tw-overflow-hidden tw-border tw-border-neutral-400 {% if shape == 'square' %}tw-rounded-sm{% else %}tw-rounded-full{% endif %}{% unless swatch.image or swatch.color %} tw-border-dashed{% endunless %}" aria-hidden="true">
+  {%- if swatch.image -%}
+    {{ swatch.image | image_url: width: 80 | image_tag: class: 'tw-h-full tw-w-full tw-object-cover', alt: '' }}
+  {%- elsif swatch.color -%}
+    <svg viewBox="0 0 40 40" class="tw-h-full tw-w-full" aria-hidden="true" focusable="false"><rect width="40" height="40" fill="{{ swatch.color | escape }}" /></svg>
+  {%- endif -%}
+</span>

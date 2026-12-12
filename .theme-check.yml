@@ -1,4 +1,9 @@
+ignore:
+  - 'lunera-custom-theme/**'
+  - 'node_modules/**'
+
 MatchingTranslations:
   enabled: false
+
 TemplateLength:
   enabled: false

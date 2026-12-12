@@ -42,7 +42,8 @@
           "type": "buy_buttons",
           "settings": {
             "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_gift_card_recipient": true,
+            "show_physical_stores": true
           }
         },
         "description": {
@@ -85,12 +86,17 @@
     "disclosures": {
       "type": "disclosures",
       "settings": {
+        "heading": "Disclosures",
+        "heading_size": "h2",
+        "open_by_default": false,
+        "color_scheme": "",
         "padding_top": 36,
         "padding_bottom": 0
       }
     },
     "related-products": {
       "type": "related-products",
+      "disabled": true,
       "settings": {
         "heading": "You may also like",
         "heading_size": "h2",
@@ -106,11 +112,20 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "product_recommendations_carousel_9fG7fD": {
+      "type": "product-recommendations-carousel",
+      "name": "Recommendations carousel",
+      "settings": {
+        "heading": "Вам також може сподобатися",
+        "products_limit": 8
+      }
     }
   },
   "order": [
     "main",
     "disclosures",
-    "related-products"
+    "related-products",
+    "product_recommendations_carousel_9fG7fD"
   ]
 }

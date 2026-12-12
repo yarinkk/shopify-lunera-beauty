@@ -1,0 +1,49 @@
+
+{%- if color_option != blank -%}
+  <p class="lunera-color-title">
+    {{ text_select_color | escape }}:
+  </p>
+
+  {%- assign option_key = 'option' | append: color_option.position -%}
+  {%- assign colors = product.variants | map: option_key | uniq -%}
+
+  {%- if colors.size < 3 -%}
+    {% comment %}
+      Fewer than three colors: display all available options.
+    {% endcomment %}
+  {%- endif -%}
+
+  <div class="lunera-colors">
+    {%- for color in colors limit: 4 -%}
+      {%- assign color_variant = product.variants | where: option_key, color | first -%}
+
+      {%- if color_variant == blank -%}
+        {%- continue -%}
+      {%- endif -%}
+
+      {%- assign variant_image = color_variant.featured_image | default: product.featured_image -%}
+      {%- assign variant_alt = variant_image.alt | default: color -%}
+
+      <button
+        type="button"
+        class="lunera-color-button"
+        aria-pressed="false"
+        data-variant-id="{{ color_variant.id }}"
+        data-qty="{{ color_variant.inventory_quantity }}"
+        data-available="{{ color_variant.available }}"
+        data-tracked="{% if color_variant.inventory_management != blank %}true{% else %}false{% endif %}"
+        data-image="{% if variant_image != blank %}{{ variant_image | image_url: width: 1200 | escape }}{% endif %}"
+        data-image-alt="{{ variant_alt | escape }}"
+      >
+        {{ color | escape }}
+      </button>
+    {%- endfor -%}
+  </div>
+
+  <p class="lunera-stock" aria-live="polite">
+    {{ text_select_color | escape }}
+  </p>
+
+{%- else -%}
+  <p>Відтінки відсутні</p>
+{%- endif -%}
