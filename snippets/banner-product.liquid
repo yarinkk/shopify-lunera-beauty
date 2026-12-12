@@ -72,7 +72,13 @@
 
           {{ banner_product.featured_image
             | image_url: width: 1200
-            | image_tag: alt: image_alt, loading: 'lazy', class: 'lunera-main-image'
+            | image_tag:
+              alt: image_alt,
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '320, 480, 640, 750, 960, 1200',
+              sizes: '(max-width: 749px) calc(100vw - 60px), (min-width: 1400px) 635px, calc((100vw - 130px) / 2)',
+              class: 'lunera-main-image'
           }}
 
         {%- else -%}
@@ -100,8 +106,13 @@
             >
 
               {{ image
-                | image_url: width: 400
-                | image_tag: alt: thumbnail_alt, loading: 'lazy'
+                | image_url: width: 330
+                | image_tag:
+                  alt: thumbnail_alt,
+                  loading: 'lazy',
+                  fetchpriority: 'low',
+                  widths: '85, 110, 170, 220, 255, 330',
+                  sizes: '(max-width: 749px) 85px, 110px'
               }}
 
             </button>
@@ -187,12 +198,13 @@
 
   .lunera-product-banner {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 50px;
     max-width: 1400px;
     margin: 40px auto;
     padding: 40px;
+    box-sizing: border-box;
     background: #f8f1ec;
     border-radius: 20px;
     color: #49352f;
@@ -201,6 +213,11 @@
   .lunera-gallery {
     min-width: 0;
     width: 100%;
+  }
+
+  .lunera-product-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .lunera-product-image {
@@ -226,6 +243,7 @@
 
   .lunera-thumbnails {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 14px;
   }
@@ -372,10 +390,23 @@
     cursor: not-allowed;
   }
 
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+
+    .lunera-product-banner {
+      gap: 30px;
+      padding: 30px;
+    }
+
+    .lunera-product-info h2 {
+      font-size: 30px;
+    }
+
+  }
+
   @media screen and (max-width: 749px) {
 
     .lunera-product-banner {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 25px;
       padding: 20px;
       margin: 20px 10px;
@@ -392,6 +423,24 @@
 
     .lunera-cart-button {
       max-width: none;
+    }
+
+  }
+
+  @media screen and (max-width: 360px) {
+
+    .lunera-product-info h2 {
+      font-size: 24px;
+    }
+
+    .lunera-price {
+      font-size: 22px;
+      gap: 10px;
+    }
+
+    .lunera-color-button {
+      padding: 10px 14px;
+      font-size: 12px;
     }
 
   }
