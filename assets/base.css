@@ -3635,3 +3635,31 @@ details-disclosure > details {
     transform: translateX(100%) scaleX(0);
   }
 }
+
+.color-scheme-1 .title,
+.color-scheme-1 .footer-block__heading {
+  color: #292321;
+}
+
+.footer.color-scheme-1 .field__input {
+  color: #292321;
+  background-color: #ffffff;
+}
+
+.footer.color-scheme-1 .field__label {
+  color: #514640;
+}
+
+button.shopify-payment-button__button--unbranded {
+  background-color: #59443b !important;
+  color: #ffffff !important;
+}
+
+button.shopify-payment-button__button--unbranded:hover {
+  background-color: #403029 !important;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
